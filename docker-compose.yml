@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  android-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: expo-android-builder
+    volumes:
+      - ./:/app
+      - android-cache:/root/.android
+      - gradle-cache:/root/.gradle
+    working_dir: /app
+    environment:
+      - ANDROID_HOME=/opt/android-sdk
+      - ANDROID_SDK_ROOT=/opt/android-sdk
+      - JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+    tty: true
+    command: ["bash"]
+
+volumes:
+  android-cache:
+  gradle-cache:
